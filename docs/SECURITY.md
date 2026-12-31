@@ -1,7 +1,7 @@
 # Security and privacy practices
 
 Reelcards is checked against a standard security and privacy checklist, kept in the repository as
-[`docs/security-checklist.json`](https://github.com/llamaoat/flashcardreela/blob/main/docs/security-checklist.json)
+[`docs/security-checklist.json`](https://github.com/llamaoat/Reelcards/blob/main/docs/security-checklist.json)
 so it can be reviewed with each release (and read by the app later). This is the project's own honest
 self-check, written on 13 October 2026. It is **not** an outside audit and **not** legal advice. Each item is
 marked *Done*, *Partly*, *Planned*, *Not yet*, *Ongoing* or *Not applicable* (and why). Where something isn't done

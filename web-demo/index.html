@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- What this page may load (tools/build-web-demo.py fills in the hashes of its two scripts): its own files, Google's
      fonts, and frames only from YouTube's privacy-enhanced player, for the home-screen app's real videos. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fp9QvIYiEyT2Wymq3XK8uzeGMtdrXjhVliVZ84eX/lE=' 'sha256-dHxSkM02U6yzJy2EGJ7fM2XdEay3nWiMmxw27SPFEQU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fp9QvIYiEyT2Wymq3XK8uzeGMtdrXjhVliVZ84eX/lE=' 'sha256-S/h97h4p2tH4E/xTUWM6NC2JnXr4RWAEA7NP2f2Ix0w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* The home-screen app (opened from the Home Screen, or with ?app=1) is marked before anything is drawn, so the
@@ -20,8 +20,8 @@
 <meta property="og:title" content="Reelcards: revise between your reels">
 <meta property="og:description" content="Your flashcards slip in between TikTok, Instagram and YouTube Shorts, looking just like another reel. Free, no account, no ads.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://llamaoat.github.io/flashcardreela/">
-<meta property="og:image" content="https://llamaoat.github.io/flashcardreela/icons/og.jpg">
+<meta property="og:url" content="https://llamaoat.github.io/Reelcards/">
+<meta property="og:image" content="https://llamaoat.github.io/Reelcards/icons/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An orca and her calf swimming in a sea of drifting dashes, beside the words Revise without trying, between your reels">
@@ -676,6 +676,59 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::before{content:"▸";display:inline-block;transition:transform .15s}
 details.fold[open]>summary::before{transform:rotate(90deg)}
 details.fold>ol{margin-top:10px}
+.gcard ol li{transition:color .3s}.gcard ol li.now{color:#fff}.gcard ol li.now::marker{font-weight:700;color:#FFB547}
+/* the animated setup guides (guide.js): a drawn phone or computer that acts out the steps */
+.guide{display:flex;flex-direction:column;gap:8px}
+.g-stage{display:flex;align-items:center;justify-content:center;height:348px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 30% 0%,#2C4F8A,#142B52 60%,#0E2142)}
+.g-dev{position:relative;background:#05070c;box-shadow:0 20px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.14);font:500 11px/1.3 'Inter',system-ui,sans-serif;color:#15181f}
+.g-ph{width:166px;height:324px;border-radius:26px;padding:5px}.g-lap{width:92%;height:212px;border-radius:12px 12px 4px 4px;padding:6px}
+.g-lap::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-9px;height:9px;border-radius:0 0 10px 10px;background:#aeb9cc}
+.g-scr{position:relative;width:100%;height:100%;border-radius:21px;clip-path:inset(0 round 21px);overflow:hidden;background:#fff}.g-lap .g-scr{border-radius:7px;clip-path:inset(0 round 7px)}
+.g-s{position:absolute;inset:0;display:flex;flex-direction:column;animation:g-in .35s ease-out}
+@keyframes g-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.g-s b{font-weight:600}
+.g-tap{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,140,60,.55);border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translate(83px,300px);transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .25s;pointer-events:none;box-sizing:border-box}
+.g-tap::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #FF8C3C;opacity:0}
+.g-tap.hit::after{animation:g-ring .6s ease-out}
+@keyframes g-ring{from{opacity:1;transform:scale(.7)}to{opacity:0;transform:scale(2.4)}}
+.g-mouse{width:0;height:0;margin:0;border-radius:0;background:none;border:0;box-shadow:none}
+.g-mouse::before{content:"";position:absolute;left:0;top:0;width:15px;height:21px;background:#111;clip-path:polygon(0 0,0 78%,26% 60%,44% 100%,62% 92%,45% 54%,80% 54%);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.g-mouse::after{inset:auto;left:-14px;top:-14px;width:28px;height:28px}
+.g-ln{display:block;height:6px;border-radius:3px;background:#D9DEE8}.g-ic{width:34px;height:34px;border-radius:9px;display:block}
+.g-fill{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;background:#F4F6FA;overflow:hidden}.g-fill.g-dim{filter:brightness(.6)}
+.g-site{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px;text-align:center}.g-site b{font-size:15px}
+.g-btn{display:inline-block;align-self:center;padding:8px 14px;border-radius:999px;background:#0B2140;color:#fff;font-weight:600;transition:transform .15s,background .2s,color .2s}.hit .g-btn[data-t]{transform:scale(.94);background:#2F6BFF;color:#fff}
+.g-tool{display:flex;gap:6px;align-items:center;padding:8px 8px 14px;background:#E7EBF2}.g-url,.g-dots{background:#fff;border-radius:999px;padding:6px 10px;text-align:center}.g-url{flex:1;color:#6b7485}.hit .g-dots[data-t]{background:#2F6BFF;color:#fff}
+.g-pop,.g-ask{position:absolute;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;opacity:0;transform:scale(.85);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
+.g-pop{right:8px;bottom:48px;width:110px;transform-origin:100% 100%;overflow:hidden}.g-pop span{padding:9px 12px}.g-pop span:first-child{font-weight:600;background:#E3ECFF;color:#1C4FD0}
+.hit .g-pop,.hit .g-ask,.g-ask.up{opacity:1;transform:none}
+.g-ask{left:12px;right:12px;top:34%;padding:14px;gap:9px;align-items:center;text-align:center}.g-ask span{color:#1C4FD0;font-weight:600;padding:5px 12px;border-radius:999px;background:#E3ECFF}.hit .g-ask span[data-t]{background:#1C4FD0;color:#fff}
+.g-sheet{position:absolute;left:0;right:0;bottom:0;padding:12px 10px 18px;border-radius:18px 18px 0 0;background:#EEF1F6;display:flex;flex-direction:column;gap:6px;animation:g-up .4s cubic-bezier(.2,.8,.2,1)}.g-sheet>span{background:#fff;border-radius:10px;padding:10px}
+@keyframes g-up{from{transform:translateY(100%)}to{transform:none}}
+.g-row{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border-radius:10px;padding:9px 10px;align-self:stretch;box-sizing:border-box;transition:background .2s}.g-row em{font-style:normal;display:flex;align-items:center;gap:6px;color:#6b7485;white-space:nowrap}.hit .g-row[data-t]{background:#CFE0FF}
+.g-form{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;padding:22px 11px 14px;background:#EEF1F6}.g-form>b{align-self:flex-start;font-size:15px}.g-form>.g-ln{align-self:flex-start}.g-form>.g-btn{margin-top:8px}
+.g-head{align-self:stretch;display:flex;justify-content:space-between;color:#1C4FD0;margin-bottom:6px}.g-head b{padding:3px 9px;margin:-3px 0;border-radius:999px}.hit .g-head b{background:#1C4FD0;color:#fff}
+.g-sw{position:relative;flex:none;width:28px;height:17px;border-radius:9px;background:#C3CAD6;transition:background .25s}.g-sw::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .25s}
+.on .g-sw,.hit .g-sw[data-t]{background:#2DB56E}.on .g-sw::after,.hit .g-sw[data-t]::after{transform:translateX(11px)}
+.g-ok em{opacity:0;color:#1B8A50;font-weight:600;transition:opacity .3s .5s}.hit .g-ok em{opacity:1}
+.g-home{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;align-content:start;justify-items:center;padding:30px 12px;background:linear-gradient(160deg,#5B7FC7,#8A5FB0 60%,#D98C7A)}.g-app{width:28px;height:28px;border-radius:8px;background:hsl(var(--h) 55% 62%)}
+.g-mine{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7.5px;color:#fff;transition:transform .2s}.g-mine .g-ic{width:28px;height:28px;border-radius:8px}.hit .g-mine{transform:scale(.88)}
+.g-sea{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:16px 14px 26px;color:#fff;background:radial-gradient(90% 60% at 60% 25%,#4B8F6A,#3B4FA0 55%,#0B2140)}.g-sea b{font-size:16px;line-height:1.15}.g-sea .g-ln{background:rgba(255,255,255,.35)}.g-sea .g-btn{align-self:stretch;text-align:center;background:#fff;color:#0B2140}
+.g-sea.wide{justify-content:center;align-items:center}.g-sea.wide .g-btn{align-self:center}
+.g-feed{flex:1;position:relative;overflow:hidden;background:#000}.g-vid,.g-card{position:absolute;inset:0;transition:transform .55s cubic-bezier(.22,.8,.25,1)}
+.g-vid{background:linear-gradient(200deg,#F29F67,#B5467C 55%,#3A2A6B)}.g-vid i{position:absolute;left:50%;top:50%;margin:-13px 0 0 -8px;border-left:20px solid rgba(255,255,255,.85);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.g-card{transform:translateY(100%);background:linear-gradient(#1F4A2C,#0F2A18);display:flex;flex-direction:column;justify-content:center;gap:9px;padding:14px;color:#fff}.g-card small{align-self:flex-start;background:#fff;color:#111;border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:600}.g-card b{font-size:16px;line-height:1.2}.g-card span{align-self:flex-start;background:rgba(255,255,255,.95);color:#111;border-radius:10px;padding:6px 10px}
+.hit .g-vid{transform:translateY(-100%)}.hit .g-card{transform:none}.g-lap .g-feed{margin:0 33%}.g-lap .g-card b{font-size:12px}.g-lap .g-card span{font-size:9px;padding:4px 7px}
+.g-win{flex:1;min-height:0;display:flex;flex-direction:column;background:#F4F6FA}.g-tabs{display:flex;align-items:center;gap:4px;padding:6px 8px;background:#D6DCE7}.g-tabs i{width:7px;height:7px;border-radius:50%;background:#9AA5B8}.g-tabs span{flex:1;margin-left:6px;background:#fff;border-radius:999px;padding:3px 10px;color:#4b5465}
+.g-ext{flex:1;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px}.g-ext .g-btn{align-self:flex-start}.g-load{opacity:0;transition:opacity .3s .2s}.hit .g-load{opacity:1}
+.g-pick{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:9px 12px;opacity:0;transform:translateY(8px);transition:opacity .3s .15s,transform .3s .15s}.hit .g-pick{opacity:1;transform:none}
+.g-desk{flex:1;display:flex;align-items:center;justify-content:center;gap:26px;background:linear-gradient(160deg,#6E8FCB,#9B7BB8);color:#fff}.g-file{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px;text-align:center;font-size:9.5px;word-break:break-word}
+.g-zip{width:36px;height:44px;border-radius:5px;background:repeating-linear-gradient(0deg,#c7cedb 0 3px,#fff 3px 6px) 50% 0/7px 100% no-repeat #fff}.g-fold{display:block;flex:none;width:44px;height:32px;border-radius:3px 5px 5px 5px;background:#F2B84B;box-shadow:0 -5px 0 -1px #D99A2B;margin-top:5px}.g-pick .g-fold{width:22px;height:16px;margin:2px 0 0}
+.g-new{opacity:0;transform:translateX(-40px) scale(.7);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.1)}.hit .g-new{opacity:1;transform:none}
+.gcard .g-cap{min-height:3.9em;font-size:14px;line-height:1.35;color:#fff}.g-cap b{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;margin-right:4px;border-radius:50%;background:#FFB547;color:#0B2140;font-size:12px}
+.g-ctl{display:flex;align-items:center;gap:10px}.g-play{flex:none;min-height:40px;min-width:92px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:600 13.5px 'Inter',system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.g-pips{display:flex;flex:1}.g-pips button{flex:1;height:40px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}.g-pips button::after{content:"";flex:1;margin:0 2px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);transition:background .2s}.g-pips button.on::after{background:#FFB547}
+@media (prefers-reduced-motion:reduce){.guide *,.guide *::before,.guide *::after{animation:none!important;transition:none!important}}
 .demo{display:flex;flex-direction:column;gap:22px}
 .sechead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 .deep{background:var(--panel);border:1px solid var(--line);border-radius:22px}
@@ -738,7 +791,7 @@ html.appmode .app.sea > .hero{padding-top:var(--sat)} /* the sea runs under the 
   <div class="navlinks">
     <a href="#how">How it works</a>
     <a href="#try">Try it</a>
-    <a href="https://github.com/llamaoat/flashcardreela">GitHub</a>
+    <a href="https://github.com/llamaoat/Reelcards">GitHub</a>
     <a class="cta" href="#get">Get Reelcards</a>
   </div>
 </nav>
@@ -782,23 +835,25 @@ html.appmode .app.sea > .hero{padding-top:var(--sat)} /* the sea runs under the 
         <span class="badge" hidden>For your phone</span>
         <h3>Android phone</h3>
         <p class="muted">The full app. Cards slip in between your real videos in TikTok, Instagram, YouTube Shorts, Snapchat, Facebook, X, Reddit and Pinterest.</p>
-        <a class="btn primary" id="apkLink" href="https://github.com/llamaoat/flashcardreela/releases/latest/download/Reelcards.apk">Download the app (.apk)</a>
-        <details class="fold"><summary>Show the steps</summary><ol>
+        <a class="btn primary" id="apkLink" href="https://github.com/llamaoat/Reelcards/releases/latest/download/Reelcards.apk">Download the app (.apk)</a>
+        <div id="guide-android"></div>
+        <details class="fold"><summary>Read the steps</summary><ol>
           <li>Tap the button. If the phone warns the file can harm your device, tap <b>Download anyway</b>.</li>
           <li>Open the file. If asked, allow your browser to <b>install unknown apps</b>, then tap <b>Install</b>. If Play Protect says it hasn't seen it, tap <b>More details</b>, then <b>Install anyway</b>.</li>
           <li>Open Reelcards and tap <b>Get started</b>. It picks a deck for you, and you can change it later. (Or tap <b>Choose my decks and exam date first</b>.)</li>
           <li>Tap <b>Switch it on</b>, agree, and turn on <b>Reelcards</b> in Accessibility. <b>Switch greyed out?</b> Tap it once and press OK on the “Restricted setting” box. Go back, tap <b>Open app info</b>, then <b>⋮</b>, then <b>Allow restricted settings</b>, and try again.</li>
           <li>Scroll TikTok, Instagram or YouTube Shorts. A card appears every few videos.</li>
         </ol></details>
-        <p class="muted small">Early test version: it hasn't run on many phones yet. <a href="https://github.com/llamaoat/flashcardreela/releases">All versions</a></p>
+        <p class="muted small">Early test version: it hasn't run on many phones yet. <a href="https://github.com/llamaoat/Reelcards/releases">All versions</a></p>
       </article>
       <article class="gcard" id="g-iphone">
         <span class="badge" hidden>For your phone</span>
         <h3>iPhone</h3>
         <p class="muted">iPhones don't let apps draw over TikTok, so Reelcards goes on your Home Screen as a web app. It opens full screen like any other app, works without signal, and opens on a card each time you tap it.</p>
         <div id="safariGet" hidden><p class="muted">Or in <b>Safari</b>: the Reelcards extension slips cards in between videos on the YouTube, TikTok and Instagram websites. Install it, switch it on in Settings and choose Allow for the sites on the same screen. Then open YouTube Shorts in Safari: a card comes up by itself.</p>
-          <a class="btn primary" id="safariLink" href="#">Add to Safari</a></div>
-        <details class="fold"><summary>Show the steps</summary><ol>
+          <a class="btn primary" id="safariLink" href="#">Add to Safari</a><div id="guide-safari"></div></div>
+        <div id="guide-iphone"></div>
+        <details class="fold"><summary>Read the steps</summary><ol>
           <li>Open this page in <b>Safari</b>. (In TikTok or Instagram, tap <b>•••</b> and open it in your browser.)</li>
           <li>Tap <b>Share</b> <span class="shareslot"></span> (on iOS 26, tap <b>•••</b> first), scroll down and tap <b>Add to Home Screen</b>. Leave <b>Open as Web App</b> on, then tap <b>Add</b>.</li>
           <li>Open <b>Reelcards</b> from your Home Screen and tap <b>Get started</b>. From then on, tap the icon whenever you want a card.</li>
@@ -811,7 +866,8 @@ html.appmode .app.sea > .hero{padding-top:var(--sat)} /* the sea runs under the 
         <h3>Computer</h3>
         <p class="muted">A browser extension for Chrome, Edge, Brave and Opera. Cards slip in between videos on TikTok, Instagram Reels, YouTube Shorts and X.</p>
         <a class="btn primary" href="Reelcards-extension.zip" download>Download the extension (.zip)</a>
-        <details class="fold"><summary>Show the steps</summary><ol>
+        <div id="guide-computer"></div>
+        <details class="fold"><summary>Read the steps</summary><ol>
           <li>Unzip the file. You get a folder called <b>Reelcards-extension</b>; keep it somewhere safe, because Chrome reads it from there.</li>
           <li>Open <b>chrome://extensions</b> (Edge: <b>edge://extensions</b>) and switch on <b>Developer mode</b>.</li>
           <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
@@ -934,7 +990,7 @@ html.appmode .app.sea > .hero{padding-top:var(--sat)} /* the sea runs under the 
 <footer class="sitefoot">
   <div class="foot1"><b>Reelcards</b><span>Revise without trying.</span></div>
   <p>Free. No account, no ads, and nothing you watch is saved or sent anywhere.</p>
-  <nav aria-label="Links"><a href="privacy.html">Privacy</a><a href="https://github.com/llamaoat/flashcardreela">Source code</a><a href="https://github.com/llamaoat/flashcardreela/blob/main/docs/TESTERS.md">Testing it? Read this</a><a href="feed.html">Reelcards Feed</a></nav>
+  <nav aria-label="Links"><a href="privacy.html">Privacy</a><a href="https://github.com/llamaoat/Reelcards">Source code</a><a href="https://github.com/llamaoat/Reelcards/blob/main/docs/TESTERS.md">Testing it? Read this</a><a href="feed.html">Reelcards Feed</a></nav>
 </footer>
 
 <div class="turnup"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 34a17 17 0 0 0 13 9M22 43l-4 1m4-1-1-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Turn your phone upright to use Reelcards</div>
@@ -2723,6 +2779,103 @@ function orcaFamily(cv, opt){
   return {draw:draw, stop:() => { run = false; }};
 }
 
+/* The animated setup guides in "Get Reelcards" on the website: a small phone or computer that acts out the steps
+   written under it. The screens are drawn, not real screenshots, so they stay simple and don't go out of date with
+   every phone update. The written steps say everything the picture does, so the picture is hidden from screen readers.
+
+   Each scene is {s: which written step (from 0), c: the caption, h: the screen, d: how long it stays}. A finger (or a
+   mouse pointer) goes to the scene's [data-t] and taps it, which puts "hit" on the screen: the CSS shows what happens. */
+const Guide = (function(){
+"use strict";
+const ICON = '<img class="g-ic" src="icons/icon-192.png" alt="">';
+const line = w => '<i class="g-ln" style="width:' + w + '%"></i>';
+const page = '<div class="g-site">' + ICON + '<b>Reelcards</b>' + line(80) + line(60);
+const sw = t => '<i class="g-sw"' + (t ? ' data-t' : '') + '></i>';
+const welcome = '<div class="g-sea"><b>Revise without trying</b>' + line(85) + line(65) + '<span class="g-btn" data-t>Get started</span></div>';
+const feed = (bar) => '<div class="g-feed">' + (bar || '') + '<div class="g-vid"><i></i></div><div class="g-card"><small>Biology</small><b>What does the mitochondria do?</b><span>Tap to see the answer</span></div></div>';
+const safari = (inner, t, url) => '<div class="g-fill">' + inner + '</div><div class="g-tool"><span class="g-url">' + (url || 'reelcards') + '</span><span class="g-dots"' + (t ? ' data-t' : '') + '>•••</span></div>';
+const apps = n => Array.from({length:n}, (_, i) => '<i class="g-app" style="--h:' + (i*47 % 360) + '"></i>').join("");
+const browser = (url, inner) => '<div class="g-win"><div class="g-tabs"><i></i><i></i><i></i><span>' + url + '</span></div>' + inner + '</div>';
+
+const iphone = [
+  {s:0, c:"Open this page in Safari", h:safari(page + '<span class="g-btn">Get Reelcards</span></div>')},
+  {s:1, c:"Tap •••, then Share. On older iPhones, just tap Share", h:safari(page + '</div><div class="g-pop"><span>Share</span><span>Bookmarks</span></div>', true)},
+  {s:1, c:"Scroll down and tap Add to Home Screen", h:'<div class="g-fill g-dim">' + page + '</div></div><div class="g-sheet"><span>Copy</span><span>Add Bookmark</span><span data-t class="g-row">Add to Home Screen <b>+</b></span></div>'},
+  {s:1, c:"Leave Open as Web App on, then tap Add", h:'<div class="g-form"><div class="g-head"><span>Cancel</span><b data-t>Add</b></div>' + ICON + '<span class="g-row">Reelcards</span><span class="g-row on">Open as Web App ' + sw() + '</span></div>'},
+  {s:2, c:"Open Reelcards from your Home Screen", h:'<div class="g-home">' + apps(7) + '<span class="g-mine" data-t>' + ICON + 'Reelcards</span></div>'},
+  {s:2, c:"Tap Get started", h:welcome},
+  {s:2, c:"That's it. Tap the icon whenever you want a card", h:feed(), d:3600}
+];
+const android = [
+  {s:0, c:"Tap Download the app. If your phone warns you, tap Download anyway", h:'<div class="g-fill">' + page + '<span class="g-btn" data-t>Download the app</span></div></div><div class="g-ask"><b>File might be harmful</b><span>Download anyway</span></div>'},
+  {s:1, c:"Open the file and tap Install", h:'<div class="g-fill g-dim"></div><div class="g-ask up">' + ICON + '<b>Install Reelcards?</b><span data-t>Install</span></div>'},
+  {s:2, c:"Open Reelcards and tap Get started", h:welcome},
+  {s:3, c:"Tap Switch it on, then agree", h:'<div class="g-form"><b>Switch it on</b>' + line(90) + line(80) + line(55) + '<span class="g-btn" data-t>Switch it on</span></div>'},
+  {s:3, c:"In Accessibility, turn on Reelcards", h:'<div class="g-form"><b>Accessibility</b><span class="g-row">Text size</span><span class="g-row">Captions</span><span class="g-row">Reelcards ' + sw(true) + '</span></div>'},
+  {s:4, c:"Scroll as usual. A card slips in every few videos", h:feed(), d:3600}
+];
+const computer = [
+  {s:0, c:"Unzip the file, and keep the folder somewhere safe", h:'<div class="g-desk"><span class="g-file" data-t><i class="g-zip"></i>Reelcards-extension.zip</span><span class="g-file g-new"><i class="g-fold"></i>Reelcards-extension</span></div>'},
+  {s:1, c:"Open chrome://extensions and switch on Developer mode", h:browser("chrome://extensions", '<div class="g-ext"><span class="g-row">Extensions<em>Developer mode ' + sw(true) + '</em></span><span class="g-btn g-load">Load unpacked</span></div>')},
+  {s:2, c:"Click Load unpacked and choose the folder", h:browser("chrome://extensions", '<div class="g-ext"><span class="g-row on">Extensions<em>Developer mode ' + sw() + '</em></span><span class="g-btn" data-t>Load unpacked</span><span class="g-pick"><i class="g-fold"></i>Reelcards-extension</span></div>')},
+  {s:3, c:"The welcome page opens, already set up. Pick a site", h:browser("Reelcards", '<div class="g-sea wide"><b>Open one and scroll</b><span class="g-btn" data-t>YouTube Shorts</span></div>')},
+  {s:3, c:"Your first video brings a card", h:browser("youtube.com/shorts", feed()), d:3600}
+];
+/* the Safari extension: shown once it has a link to install it from (SAFARI_LINK in app.js) */
+const safariExt = [
+  {s:0, c:"Tap Add to Safari and install Reelcards", h:'<div class="g-fill">' + page + '<span class="g-btn" data-t>Install</span></div></div>'},
+  {s:1, c:"In Settings, go to Apps, Safari, Extensions, Reelcards. Switch it on and allow the sites", h:'<div class="g-form"><b>Reelcards</b><span class="g-row">Allow Extension ' + sw(true) + '</span><span class="g-row g-ok">youtube.com <em>Allow</em></span><span class="g-row g-ok">tiktok.com <em>Allow</em></span></div>', d:4200},
+  {s:2, c:"Open YouTube Shorts in Safari. A card comes up by itself", h:safari(feed(), false, 'youtube.com'), d:3600}
+];
+const SCENES = {iphone, android, computer, safari: safariExt};
+const STILL = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* box: the empty element; name: which guide; list: the <ol> of written steps; auto: start by itself when it's in view */
+function make(box, name, list, auto){
+  const scenes = SCENES[name], laptop = name === "computer";
+  let at = 0, playing = false, seen = false, timers = [];
+  box.className = "guide";
+  box.innerHTML = '<div class="g-stage" aria-hidden="true"><div class="g-dev ' + (laptop ? "g-lap" : "g-ph") + '"><div class="g-scr"></div><i class="g-tap' + (laptop ? " g-mouse" : "") + '"></i></div></div>' +
+    '<p class="g-cap"></p><div class="g-ctl"><button type="button" class="g-play"></button><div class="g-pips">' +
+    scenes.map((s, i) => '<button type="button" data-i="' + i + '" aria-label="' + (i + 1) + " of " + scenes.length + ": " + s.c + '"></button>').join("") + '</div></div>';
+  const $ = s => box.querySelector(s), scr = $(".g-scr"), tap = $(".g-tap"), items = list ? [...list.children] : [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms)), stop = () => { timers.forEach(clearTimeout); timers = []; };
+  function label(){ const b = $(".g-play"); b.textContent = playing ? "Pause" : at === scenes.length - 1 ? "Watch again" : "Play"; b.classList.toggle("on", playing); }
+  function aim(){ const t = scr.querySelector("[data-t]"); if (!t) { tap.style.opacity = 0; return; }
+    const r = t.getBoundingClientRect(), d = $(".g-dev").getBoundingClientRect();
+    tap.style.opacity = 1; tap.style.transform = "translate(" + (r.left - d.left + r.width*(r.width > 50 ? .82 : .6)) + "px," + (r.top - d.top + r.height*.7) + "px)"; }
+  function show(i){
+    stop(); at = i; const s = scenes[i];
+    scr.innerHTML = '<div class="g-s">' + s.h + '</div>'; tap.classList.remove("hit"); tap.style.opacity = 0;
+    $(".g-cap").innerHTML = "<b>" + (s.s + 1) + "</b> " + s.c;
+    box.querySelectorAll(".g-pips button").forEach((b, k) => { b.classList.toggle("on", k === i); if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    items.forEach((li, k) => li.classList.toggle("now", k === s.s && (playing || seen)));
+    const hit = () => { const g = scr.firstChild; if (g) g.classList.add("hit"); };
+    label();
+    if (STILL()) { hit(); return; }                       // no movement: the screen as it ends up, moved on by hand
+    const hasTap = s.h.indexOf("data-t") >= 0;
+    if (hasTap) { later(aim, 800); later(() => { tap.classList.add("hit"); hit(); }, 1650); later(() => { tap.style.opacity = 0; }, 2350); } else later(hit, 1000);
+    if (playing) later(() => show((i + 1) % scenes.length), s.d || (hasTap ? 3300 : 2600));
+  }
+  function play(on){ playing = on; if (on) { seen = true; show(at === scenes.length - 1 ? 0 : at); } else { stop(); label(); } }
+  box.addEventListener("click", e => {
+    const p = e.target.closest("[data-i]");
+    if (p) { seen = true; playing = false; show(+p.dataset.i); }
+    else if (e.target.closest(".g-play")) { if (STILL()) { seen = true; show((at + 1) % scenes.length); } else play(!playing); auto = false; }
+    if (p) auto = false;
+  });
+  show(0);
+  if (STILL()) { $(".g-play").textContent = "Next step"; label = () => { $(".g-play").textContent = "Next step"; }; return; }
+  // only moves while it's on screen, and the ones for other devices wait to be asked
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => {
+    const vis = es[0].isIntersecting;
+    if (vis && auto && !playing) play(true);
+    else if (!vis && playing) { play(false); auto = true; }
+  }, {threshold:.5}).observe($(".g-stage"));
+}
+return {make, SCENES};
+})();
+
 /* The demo app: setup screens, the feed, the dashboard, the judge panels, the design lab and a simulated student. */
 (function(){
 "use strict";
@@ -2956,7 +3109,9 @@ function getSection(){
   const card = $(mine); card.classList.add("mine"); card.querySelector(".badge").hidden = false;
   document.querySelectorAll(".shareslot").forEach(s => { s.innerHTML = SHARE_ICON; });
   const steps = card.querySelector("details.fold"); if (steps) steps.open = true; // the steps for your own device are open
-  if (SAFARI_LINK) { $("safariLink").href = SAFARI_LINK; $("safariGet").hidden = false; }
+  if (SAFARI_LINK) { $("safariLink").href = SAFARI_LINK; $("safariGet").hidden = false; Guide.make($("guide-safari"), "safari", null, false); }
+  // the animated guides: yours plays by itself when you reach it, the others when you press Play
+  ["android", "iphone", "computer"].forEach(n => Guide.make($("guide-" + n), n, $("g-" + n).querySelector("details.fold ol"), "g-" + n === mine));
   const link = location.origin + location.pathname.replace(/[^/]*$/, "") + "?app=1&card=1";
   $("cardLink").value = /^https?:$/.test(location.protocol) ? link : "(open this page on its web address to get the link)";
   $("copyLink").onclick = () => { const f = $("cardLink"); f.select(); try { navigator.clipboard.writeText(f.value); } catch (e) { document.execCommand("copy"); } $("copyLink").textContent = "Copied"; };

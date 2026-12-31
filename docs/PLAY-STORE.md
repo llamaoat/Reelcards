@@ -28,7 +28,7 @@ when you do it.
    Keep the key file and its password in a password manager, and turn on **Play App Signing** when
    the Console asks (Google keeps the key that signs the app itself).
 3. **Privacy policy online.** The Pages workflow publishes it at
-   `https://llamaoat.github.io/flashcardreela/privacy.html`. Open that address and check it loads. If the
+   `https://llamaoat.github.io/Reelcards/privacy.html`. Open that address and check it loads. If the
    repo moves or is renamed, change `PRIVACY_URL` in `MainActivity.java` and the links in `PRIVACY.md`.
 4. **Create the app** in the Console: name *Reelcards*, default language English (United Kingdom), App,
    Free.

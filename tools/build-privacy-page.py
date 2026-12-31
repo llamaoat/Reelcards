@@ -59,7 +59,7 @@ em{color:var(--muted)}li{margin:4px 0}
 </head>
 <body><main>
 %s
-<p><em>Reelcards is free software (GPLv3). This page is built from <a href="https://github.com/llamaoat/flashcardreela/blob/main/PRIVACY.md">PRIVACY.md</a>.</em></p>
+<p><em>Reelcards is free software (GPLv3). This page is built from <a href="https://github.com/llamaoat/Reelcards/blob/main/PRIVACY.md">PRIVACY.md</a>.</em></p>
 </main></body>
 </html>
 """ % body

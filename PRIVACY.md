@@ -169,9 +169,9 @@ and the home-screen app) are for people aged 13 or over, and contact YouTube or 
 
 ## Security
 
-How Reelcards handles security, and the rules it follows, is set out in [docs/SECURITY.md](https://github.com/llamaoat/flashcardreela/blob/main/docs/SECURITY.md). In short: no accounts, no server, no analytics, and your data stays on your device.
+How Reelcards handles security, and the rules it follows, is set out in [docs/SECURITY.md](https://github.com/llamaoat/Reelcards/blob/main/docs/SECURITY.md). In short: no accounts, no server, no analytics, and your data stays on your device.
 
 ## Contact
 
-Questions or concerns: open an issue at [github.com/llamaoat/flashcardreela](https://github.com/llamaoat/flashcardreela/issues).
+Questions or concerns: open an issue at [github.com/llamaoat/Reelcards](https://github.com/llamaoat/Reelcards/issues).
 If this policy changes, the new version is published at the same address, with a new date at the top.
