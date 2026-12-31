@@ -43,6 +43,8 @@ looks*. Audience: UK GCSE students, 14–16. Android first, open source (GPLv3).
   `hero`, `brand`, `num` and `steps`, so the page's are `landing`, `nav-brand`, `how-num` and `details.fold`: don't
   reuse the phone's. Keep every `id` in `body.html`: `app.js` reads them. `tools/og-image.py` makes the share picture
   (`web-demo/icons/og.jpg`) from the first screen; run it after changing how that looks.
+- `guide.js` draws the animated setup guides under "Get Reelcards" (not in the home-screen app). Its scenes repeat the
+  written steps in `body.html` (`s` is the step's index), so change both together.
 - The web demo saves like `Store` does: once setup is done, `save()` in `app.js` keeps the engine's state
   in localStorage (`reelcards-demo`) and Anki files with pictures or sounds in IndexedDB, and `restore()`
   reads them back on load. New engine state that should survive a reload goes in `ENGINE_FIELDS` (or the

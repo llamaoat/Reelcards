@@ -2,6 +2,10 @@
 
 ## Unreleased: the iPhone home-screen app, web demo and extension fixes
 
+- **Animated setup guides on the website** ("Get Reelcards"): a drawn phone or computer acts out each step for iPhone,
+  Android and computer, in time with the written steps. The one for your device plays by itself when you reach it; the
+  others wait for Play. You can pause or jump to a step, and with *reduce motion* on nothing moves by itself. One for
+  the Safari extension appears with its install link.
 - **Browser extension 0.4.0: nothing to set up, and it moves like a reel** (Safari, Chrome and Edge):
   - a new install sets itself up (GCSE Biology and Chemistry, "Normal", no exam date) and shows a card on the first
     video, with a *Change* button. Someone who removes all their cards isn't given them back;

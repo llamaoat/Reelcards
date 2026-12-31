@@ -93,7 +93,9 @@ function getSection(){
   const card = $(mine); card.classList.add("mine"); card.querySelector(".badge").hidden = false;
   document.querySelectorAll(".shareslot").forEach(s => { s.innerHTML = SHARE_ICON; });
   const steps = card.querySelector("details.fold"); if (steps) steps.open = true; // the steps for your own device are open
-  if (SAFARI_LINK) { $("safariLink").href = SAFARI_LINK; $("safariGet").hidden = false; }
+  if (SAFARI_LINK) { $("safariLink").href = SAFARI_LINK; $("safariGet").hidden = false; Guide.make($("guide-safari"), "safari", null, false); }
+  // the animated guides: yours plays by itself when you reach it, the others when you press Play
+  ["android", "iphone", "computer"].forEach(n => Guide.make($("guide-" + n), n, $("g-" + n).querySelector("details.fold ol"), "g-" + n === mine));
   const link = location.origin + location.pathname.replace(/[^/]*$/, "") + "?app=1&card=1";
   $("cardLink").value = /^https?:$/.test(location.protocol) ? link : "(open this page on its web address to get the link)";
   $("copyLink").onclick = () => { const f = $("cardLink"); f.select(); try { navigator.clipboard.writeText(f.value); } catch (e) { document.execCommand("copy"); } $("copyLink").textContent = "Copied"; };
