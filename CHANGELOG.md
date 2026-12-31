@@ -2,6 +2,10 @@
 
 ## Unreleased: the iPhone home-screen app, web demo and extension fixes
 
+- **The repository is now `llamaoat/Reelcards`**, so the website moves to `https://llamaoat.github.io/Reelcards/`. Every
+  link follows: the app's and the extension's privacy links (extension 0.4.1), the website, its link preview and the
+  docs. GitHub redirects old repository links, but not old website links. A Home Screen app added from the old address
+  has to be added again.
 - **Animated setup guides on the website** ("Get Reelcards"): a drawn phone or computer acts out each step for iPhone,
   Android and computer, in time with the written steps. The one for your device plays by itself when you reach it; the
   others wait for Play. You can pause or jump to a step, and with *reduce motion* on nothing moves by itself. One for

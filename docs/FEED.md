@@ -3,7 +3,7 @@
 The Feed is a web page that plays YouTube Shorts and TikTok links you paste in, and slips your
 flashcards between them. It works in any browser, including Chrome on an iPhone, with nothing to install.
 
-Open it: **https://llamaoat.github.io/flashcardreela/feed.html**
+Open it: **https://llamaoat.github.io/Reelcards/feed.html**
 
 On a phone, the home-screen app may suit better: it plays YouTube Shorts that Reelcards picks every day, with
 nothing to paste ([VIDEOS.md](VIDEOS.md)).

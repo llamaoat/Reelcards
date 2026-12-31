@@ -1012,7 +1012,7 @@ public final class MainActivity extends Activity {
         {"Only if you turn it on", "“Match my feed's colours” takes one screenshot per reel, shrinks it to a single colour in memory and deletes it straight away."},
     };
 
-    static final String PRIVACY_URL = "https://llamaoat.github.io/flashcardreela/privacy.html";
+    static final String PRIVACY_URL = "https://llamaoat.github.io/Reelcards/privacy.html";
 
     /** The hosted privacy policy, in the browser (Reelcards itself has no internet access). */
     private void openPrivacyPolicy() {

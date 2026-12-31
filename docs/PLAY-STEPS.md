@@ -114,7 +114,7 @@ All of it is in the Console under **Dashboard, Set up your app**, and **Policy a
 content**. The Dashboard lists exactly what's still needed. The answers are in
 [PLAY-STORE.md](PLAY-STORE.md):
 
-- **Privacy policy:** `https://llamaoat.github.io/flashcardreela/privacy.html`. Open it in a
+- **Privacy policy:** `https://llamaoat.github.io/Reelcards/privacy.html`. Open it in a
   browser first and check it loads.
 - **Ads:** none. **App access:** everything works without an account.
 - **Content rating:** the questionnaire. Educational, no violence, no user-to-user chat.

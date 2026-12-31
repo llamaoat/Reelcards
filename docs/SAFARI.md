@@ -86,7 +86,7 @@ If the packager reports a problem it can't solve, the fallback is a Mac with Xco
 |---|---|
 | Subtitle (30 characters) | Flashcards between your videos |
 | Category | Education |
-| Privacy policy | https://llamaoat.github.io/flashcardreela/privacy.html |
+| Privacy policy | https://llamaoat.github.io/Reelcards/privacy.html |
 | App privacy | Data Not Collected |
 | Encryption | None beyond what iOS provides |
 | Sign-in for review | Not needed |

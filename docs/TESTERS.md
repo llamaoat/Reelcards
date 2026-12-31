@@ -6,7 +6,7 @@ Instagram, YouTube Shorts and other apps, drawn so they look like another video.
 **This is an early test version. It has not been tried on a real phone by its makers yet**, so
 you are one of the first. Things may break. That is what we want to find out.
 
-**The quickest way:** open **https://llamaoat.github.io/flashcardreela/**. The "Get Reelcards" box at the
+**The quickest way:** open **https://llamaoat.github.io/Reelcards/**. The "Get Reelcards" box at the
 top has the download button and the steps for Android, iPhone and computer, with the one for your
 device highlighted. The rest of this page says the same in more detail.
 
@@ -17,7 +17,7 @@ device highlighted. The rest of this page says the same in more detail.
 
 ## Install it on Android
 
-1. On your phone, open **https://github.com/llamaoat/flashcardreela/releases** and tap the newest
+1. On your phone, open **https://github.com/llamaoat/Reelcards/releases** and tap the newest
    release (the top one).
 2. Under **Assets**, tap **Reelcards.apk**. Your phone may warn that this type of file can harm your
    device. Tap **Download anyway** (or **OK**). It is a normal app file.
@@ -94,7 +94,7 @@ Send it to whoever gave you this link.
 
 ## iPhone or computer
 
-- **iPhone:** open **https://llamaoat.github.io/flashcardreela/** in Safari. The page shows how to
+- **iPhone:** open **https://llamaoat.github.io/Reelcards/** in Safari. The page shows how to
   add it to your home screen and how to make a Shortcut that opens straight onto a card. An iPhone
   can't put cards inside TikTok itself.
 - **Computer (Chrome or Edge):** the browser extension is in the **Actions** tab on GitHub (open the
